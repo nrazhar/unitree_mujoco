@@ -1,7 +1,7 @@
-robot: "go2"  # Robot name, "go2", "b2", "b2w", "h1", "go2w", "g1"
-robot_scene: "scene.xml" # Robot scene, /unitree_robots/[robot]/scene.xml 
-
-domain_id: 1  # Domain id
+robot: "g1"  # Robot name, "go2", "b2", "b2w", "h1", "go2w", "g1"
+# robot_scene: "/home/azhar/ws/g1_sysID/control/joint_control/g1_23dof_rev_1_0_SDK.xml" # Robot scene, /unitree_robots/[robot]/scene.xml 
+robot_scene: "/home/azhar/ws/g1_sysID/control/joint_control/g1_23_SDK/g1_23dof_rev_1_0_SDK.xml" # Robot scene, /unitree_robots/[robot]/scene.xml 
+domain_id: 0  # Domain id
 interface: "lo" # Interface 
 
 use_joystick: 0 # Simulate Unitree WirelessController using a gamepad

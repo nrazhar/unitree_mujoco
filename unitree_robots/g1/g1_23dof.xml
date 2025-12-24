@@ -8,7 +8,7 @@
       <joint damping="0.05" armature="0.01" frictionloss="0.2" />
     </default>
     <default class="arm_motor">
-      <joint damping="0.05" armature="0.01" frictionloss="0.2" />
+      <joint damping="2.0" armature="0.01" frictionloss="1.0" stiffness="10" />
     </default>
     <default class="waist_motor">
       <joint damping="0.05" armature="0.01" frictionloss="0.2" />
@@ -49,11 +49,11 @@
   </asset>
 
   <worldbody>
-    <body name="pelvis" pos="0 0 0.793">
+    <body name="pelvis" pos="0 0 1.2">
       <site name="imu" size="0.01" pos="0.0 0.0 0.0" />
       <inertial pos="0 0 -0.07605" quat="1 0 -0.000399148 0" mass="3.813"
         diaginertia="0.010549 0.0093089 0.0079184" />
-      <joint name="floating_base_joint" type="free" limited="false" actuatorfrclimited="false" />
+      <!-- Fixed base: removed floating_base_joint -->
       <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.2 0.2 0.2 1"
         mesh="pelvis" />
       <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.7 0.7 0.7 1"
@@ -208,7 +208,7 @@
           <inertial pos="0 0.035892 -0.011628" quat="0.654152 0.0130458 -0.326267 0.68225"
             mass="0.718" diaginertia="0.000465864 0.000432842 0.000406394" />
           <joint name="left_shoulder_pitch_joint" pos="0 0 0" axis="0 1 0" range="-3.0892 2.6704"
-            actuatorfrcrange="-25 25" class="arm_motor" />
+            actuatorfrcrange="-25 25" class="arm_motor" springref="-1.5" />
           <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.7 0.7 0.7 1"
             mesh="left_shoulder_pitch_link" />
           <geom size="0.03 0.025" pos="0 0.04 -0.01" quat="0.707107 0 0.707107 0" type="cylinder"
@@ -218,7 +218,7 @@
               quat="0.701256 -0.0196223 -0.00710317 0.712604" mass="0.643"
               diaginertia="0.000691311 0.000618011 0.000388977" />
             <joint name="left_shoulder_roll_joint" pos="0 0 0" axis="1 0 0" range="-1.5882 2.2515"
-              actuatorfrcrange="-25 25" class="arm_motor" />
+              actuatorfrcrange="-25 25" class="arm_motor" springref="0.4" />
             <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.7 0.7 0.7 1"
               mesh="left_shoulder_roll_link" />
             <geom size="0.03 0.015" pos="-0.004 0.006 -0.053" type="cylinder" rgba="0.7 0.7 0.7 1" />
@@ -236,7 +236,7 @@
                   quat="0.541765 0.636132 0.388821 0.388129" mass="0.6"
                   diaginertia="0.000443035 0.000421612 0.000259353" />
                 <joint name="left_elbow_joint" pos="0 0 0" axis="0 1 0" range="-1.0472 2.0944"
-                  actuatorfrcrange="-25 25" class="arm_motor" />
+                  actuatorfrcrange="-25 25" class="arm_motor" springref="1.5" />
                 <geom type="mesh" contype="0" conaffinity="0" group="1" density="0"
                   rgba="0.7 0.7 0.7 1" mesh="left_elbow_link" />
                 <geom type="mesh" rgba="0.7 0.7 0.7 1" mesh="left_elbow_link" />
@@ -259,7 +259,7 @@
           <inertial pos="0 -0.035892 -0.011628" quat="0.68225 -0.326267 0.0130458 0.654152"
             mass="0.718" diaginertia="0.000465864 0.000432842 0.000406394" />
           <joint name="right_shoulder_pitch_joint" pos="0 0 0" axis="0 1 0" range="-3.0892 2.6704"
-            actuatorfrcrange="-25 25" class="arm_motor" />
+            actuatorfrcrange="-25 25" class="arm_motor" springref="-1.5" />
           <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.7 0.7 0.7 1"
             mesh="right_shoulder_pitch_link" />
           <geom size="0.03 0.025" pos="0 -0.04 -0.01" quat="0.707107 0 0.707107 0" type="cylinder"
@@ -270,7 +270,7 @@
               quat="0.712604 -0.00710317 -0.0196223 0.701256" mass="0.643"
               diaginertia="0.000691311 0.000618011 0.000388977" />
             <joint name="right_shoulder_roll_joint" pos="0 0 0" axis="1 0 0" range="-2.2515 1.5882"
-              actuatorfrcrange="-25 25" class="arm_motor" />
+              actuatorfrcrange="-25 25" class="arm_motor" springref="-0.4" />
             <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.7 0.7 0.7 1"
               mesh="right_shoulder_roll_link" />
             <geom size="0.03 0.015" pos="-0.004 -0.006 -0.053" type="cylinder" rgba="0.7 0.7 0.7 1" />
@@ -288,7 +288,7 @@
                   quat="0.388129 0.388821 0.636132 0.541765" mass="0.6"
                   diaginertia="0.000443035 0.000421612 0.000259353" />
                 <joint name="right_elbow_joint" pos="0 0 0" axis="0 1 0" range="-1.0472 2.0944"
-                  actuatorfrcrange="-25 25" class="arm_motor" />
+                  actuatorfrcrange="-25 25" class="arm_motor" springref="1.5" />
                 <geom type="mesh" contype="0" conaffinity="0" group="1" density="0"
                   rgba="0.7 0.7 0.7 1" mesh="right_elbow_link" />
                 <geom type="mesh" rgba="0.7 0.7 0.7 1" mesh="right_elbow_link" />
@@ -478,5 +478,17 @@
     <gyro name="secondary_imu_gyro" site="secondary_imu" noise="5e-4" cutoff="34.9"/>
     <accelerometer name="secondary_imu_acc" site="secondary_imu" noise="1e-2" cutoff="157"/>
   </sensor>
+
+  <!-- Initial pose with arms raised up and bent at elbows to stay out of leg's way -->
+  <keyframe>
+    <key name="arms_up" qpos="
+      0 0 0 0 0 0
+      0 0 0 0 0 0
+      0
+      -1.5 0.4 0 1.5 0
+      -1.5 -0.4 0 1.5 0
+      0 0 0 0 0 0
+    "/>
+  </keyframe>
 
 </mujoco>

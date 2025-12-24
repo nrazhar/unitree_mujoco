@@ -13,6 +13,10 @@ import config
 locker = threading.Lock()
 
 mj_model = mujoco.MjModel.from_xml_path(config.ROBOT_SCENE)
+# for i in range(mj_model.ngeom):
+#     if mj_model.geom_bodyid[i] != 0: # If not the floor/world
+#         mj_model.geom_conaffinity[i] = 0
+
 mj_data = mujoco.MjData(mj_model)
 
 
